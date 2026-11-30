@@ -86,6 +86,8 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
     public double turningTo = 0;
     public static double outtakeVelocityDO = 1300;
     public static double outtakeVelocityCorner = 1320;
+    public boolean lastIntakeOn;
+    public boolean isIntakeOn;
 
     @Override
     public void init() {
@@ -115,24 +117,31 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
         if (gamepad1.right_bumper) {
             transfer.transferOn(transferPower);
             intake.intakeOn(intakePower);
-        } else if (gamepad1.left_bumper){
+        } else{
             transfer.transferOff();
-            intake.intakeOff();
+        }
+        if (gamepad1.left_bumper){
+            intake.intakeOn(-1);
         }
 
         //this will trigger the intake. when it runs we want the outtake stopped and when it's not
         //running we want it running.
-        if (gamepad1.right_trigger > 0.5) {
-            intake.intakeOn(intakePower);
+        if (gamepad1.right_trigger > 0.5 && lastIntakeOn) {
+            lastIntakeOn = false;
             gamepad1.rumble(0.25, 0.25, 1);
+            if (!isIntakeOn){
+                intake.intakeOn(intakePower);
+            } else {
+                intake.intakeOff();
+            }
         } else {
-            intake.intakeOff();
+            lastIntakeOn = true;
         }
         intake.intakeServosOn(intakeServosPower);
         if (Drive.isTurning){
             drive.rotateToAngle(turningTo, 0.5, odometry.getHeading());
         } else {
-            drive.driveFieldRelative(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+            drive.mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
 
         //NODOMETRY SETUP WITH GP2
@@ -143,6 +152,7 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
             outtakeVelocity = outtakeVelocityDO;
         }
         outtake.setVelocity(outtakeVelocity);
+
 
 
         //TELEMETRY
