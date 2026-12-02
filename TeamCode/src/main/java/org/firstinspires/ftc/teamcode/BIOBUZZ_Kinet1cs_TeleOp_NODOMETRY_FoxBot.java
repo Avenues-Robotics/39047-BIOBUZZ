@@ -73,7 +73,7 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
     // VARIABLES
     public static double intakePower = 0.5;
     public static double outtakeVelocity = 1320;
-    public static double transferPower = 0.2;
+    public static double transferPower = 1;
     public static double intakeServosPower = 0.3;
     public static double hiveOgX = 123; //remember that these are AIMING POINTS
     public static double hiveOgY = -127; //og means that the original hive position; aka the og hiveX is
@@ -116,7 +116,6 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
         }
         if (gamepad1.right_bumper) {
             transfer.transferOn(transferPower);
-            intake.intakeOn(intakePower);
         } else{
             transfer.transferOff();
         }
@@ -126,13 +125,17 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
 
         //this will trigger the intake. when it runs we want the outtake stopped and when it's not
         //running we want it running.
-        if (gamepad1.right_trigger > 0.5 && lastIntakeOn) {
-            lastIntakeOn = false;
-            gamepad1.rumble(0.25, 0.25, 1);
-            if (!isIntakeOn){
-                intake.intakeOn(intakePower);
-            } else {
-                intake.intakeOff();
+        if (gamepad1.right_trigger > 0.5) {
+            if (lastIntakeOn){
+                gamepad1.rumble(0.25, 0.25, 1);
+                if (!isIntakeOn){
+                    intake.intakeOn(intakePower);
+                    isIntakeOn = true;
+                } else {
+                    intake.intakeOff();
+                    isIntakeOn = false;
+                }
+                lastIntakeOn = false;
             }
         } else {
             lastIntakeOn = true;
