@@ -8,13 +8,14 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.logger.java.Configurable;
-import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
-@Configurable
+//import org.firstinspires.ftc.teamcode.logger.java.Configurable;
+//import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
+
+//@Configurable
 @TeleOp(name = "PIDF Testing", group = "Robot")
 public class PIDF_Testing extends OpMode {
     DcMotorEx outtakeMain;
-    private LoggerTelemetry telemetry;
+//    private LoggerTelemetry telemetry;
 
     double targetVelocity = 1500;
     double maxV = 2520;
@@ -30,7 +31,7 @@ public class PIDF_Testing extends OpMode {
 
         outtakeMain.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        telemetry = new LoggerTelemetry(this);
+//        telemetry = new LoggerTelemetry(this);
 
         outtakeMain.setVelocityPIDFCoefficients(p, i, d, f);
     }
@@ -44,8 +45,8 @@ public class PIDF_Testing extends OpMode {
         }
 
         telemetry.update();
-        telemetry.addGraph("outtake vel", outtakeMain.getVelocity());
-        telemetry.addGraph("outtake target", targetVelocity);
+//        telemetry.addGraph("outtake vel", outtakeMain.getVelocity());
+//        telemetry.addGraph("outtake target", targetVelocity);
         telemetry.addLine("current outtake velocity:" + outtakeMain.getVelocity());
     }
 

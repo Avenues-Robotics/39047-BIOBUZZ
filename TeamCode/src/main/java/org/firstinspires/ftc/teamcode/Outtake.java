@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.logger.java.Configurable;
+//import org.firstinspires.ftc.teamcode.logger.java.Configurable;
 
-@Configurable
+//@Configurable
 public class Outtake {
     DcMotorEx outtakeMain;
     public static double f = 13.1552778;

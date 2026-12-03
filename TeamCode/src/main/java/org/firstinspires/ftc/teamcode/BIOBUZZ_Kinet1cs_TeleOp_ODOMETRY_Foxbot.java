@@ -31,8 +31,8 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.logger.java.Configurable;
-import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
+//import org.firstinspires.ftc.teamcode.logger.java.Configurable;
+//import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
 
 /*
  * This OpMode illustrates how to program your robot to drive field relative.  This means
@@ -51,7 +51,7 @@ import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
 
 // we need to configure odom, find hive cords
 
-@Configurable
+//@Configurable
 @TeleOp(name = "Foxbot Kinet1cs WIP With Odometry", group = "Robot")
 public class BIOBUZZ_Kinet1cs_TeleOp_ODOMETRY_Foxbot extends OpMode {
     // declaration of motors
@@ -61,7 +61,7 @@ public class BIOBUZZ_Kinet1cs_TeleOp_ODOMETRY_Foxbot extends OpMode {
     private Outtake outtake;
     private Odometry odometry;
 
-    private LoggerTelemetry telemetry;
+//    private LoggerTelemetry telemetry;
 
     //DistanceSensor distanceRight; //relative to front of robot these might be wrong
     //DistanceSensor distanceLeft; //relative to front of robot AKA intake
@@ -93,7 +93,7 @@ public class BIOBUZZ_Kinet1cs_TeleOp_ODOMETRY_Foxbot extends OpMode {
         transfer = new Transfer(hardwareMap);
         intake = new Intake(hardwareMap);
         outtake = new Outtake(hardwareMap);
-        telemetry = new LoggerTelemetry(this);
+//        telemetry = new LoggerTelemetry(this);
         odometry = new Odometry(hardwareMap);
         telemetry.addLine("ALL SYSTEMS GO GO GO");
     }
@@ -143,8 +143,8 @@ public class BIOBUZZ_Kinet1cs_TeleOp_ODOMETRY_Foxbot extends OpMode {
         telemetry.addLine("current X: " + odometry.getX());
         telemetry.addLine("current Y: " + odometry.getY());
         telemetry.addLine("current heading: " + odometry.getHeading());
-        telemetry.addGraph("heading:", odometry.getHeading());
-        telemetry.addGraph("target heading: ", odometry.getHiveBearingDegrees(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
+//        telemetry.addGraph("heading:", odometry.getHeading());
+//        telemetry.addGraph("target heading: ", odometry.getHiveBearingDegrees(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
         telemetry.addLine("distance to hive (CM): " + odometry.getHiveDistance(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
         telemetry.update();
     }
