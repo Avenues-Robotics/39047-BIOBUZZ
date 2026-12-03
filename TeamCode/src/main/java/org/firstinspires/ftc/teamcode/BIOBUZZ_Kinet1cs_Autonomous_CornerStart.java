@@ -61,7 +61,7 @@ public class BIOBUZZ_Kinet1cs_Autonomous_CornerStart extends LinearOpMode{
         //STUFF TO DO
         outtake.setVelocity(1300);
         drive(0.5, -42);
-        strafe(0, 0.5, 115);
+        strafe(0, 0.5, 120);
         try {
             Thread.sleep(5000);
         } catch (InterruptedException e) {
@@ -77,7 +77,7 @@ public class BIOBUZZ_Kinet1cs_Autonomous_CornerStart extends LinearOpMode{
         }
         strafe(1, 0.5, 85);
         drive(0.5, -155);
-        strafe(1, 0.5, 20);
+        strafe(1, 0.5, 50);
         drive(0.5, -75);
 
     }

@@ -61,7 +61,7 @@ public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
         //STUFF TO DO
         outtake.setVelocity(1300);
         try {
-            Thread.sleep(1000);
+            Thread.sleep(3000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -74,8 +74,8 @@ public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
         }
         strafe(1,0.5, 95);
         drive(0.5, -155);
-        strafe(1, 0.5, 20);
-        drive(0.5, -75);
+        strafe(1, 0.5, 85);
+        drive(0.5, -65);
 
     }
 

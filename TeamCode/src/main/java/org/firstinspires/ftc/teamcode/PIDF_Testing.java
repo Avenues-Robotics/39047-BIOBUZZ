@@ -14,9 +14,10 @@ import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
 @TeleOp(name = "PIDF Testing", group = "Robot")
 public class PIDF_Testing extends OpMode {
     DcMotorEx outtakeMain;
+    Transfer transfer;
     private LoggerTelemetry telemetry;
 
-    double targetVelocity = 1500;
+    public static double targetVelocity = 1300;
     double maxV = 2520;
     public static double f = 13;
     public static double p = 140;
@@ -33,6 +34,8 @@ public class PIDF_Testing extends OpMode {
         telemetry = new LoggerTelemetry(this);
 
         outtakeMain.setVelocityPIDFCoefficients(p, i, d, f);
+
+        transfer = new Transfer(hardwareMap);
     }
 
     public void loop(){
@@ -41,6 +44,9 @@ public class PIDF_Testing extends OpMode {
         }
         if (gamepad1.b){
             outtakeMain.setVelocity(0);
+        }
+        if (gamepad1.right_bumper){
+            transfer.transferOn(1);
         }
 
         telemetry.update();
