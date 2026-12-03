@@ -117,8 +117,9 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
         if (gamepad1.right_bumper) {
             transfer.transferOn(transferPower);
         } else{
-            transfer.transferOff();
+            transfer.stopAtRound();
         }
+        transfer.transferUpdate();
         if (gamepad1.left_bumper){
             intake.intakeOn(-1);
         }
@@ -165,6 +166,9 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
         telemetry.addLine("current Y: " + odometry.getY());
         telemetry.addLine("current heading: " + odometry.getHeading());
         telemetry.addGraph("heading:", odometry.getHeading());
+        telemetry.addLine("transfer ticks: " + transfer.getTicks());
+        telemetry.addLine("former transfer ticks: " + transfer.getFormerTicks());
+        telemetry.addLine("transfer ticks error: " + transfer.ticksError());
         telemetry.addGraph("target heading: ", odometry.getHiveBearingDegrees(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
         telemetry.addLine("distance to hive (CM): " + odometry.getHiveDistance(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
         telemetry.update();
