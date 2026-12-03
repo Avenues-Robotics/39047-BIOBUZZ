@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.logger.java.Configurable;
 
 @Configurable
-@Autonomous(name = "Foxbot Kinet1cs Autonomus Hive Start", group = "Robot")
+@Autonomous(name = "Foxbot Kinet1cs Autonomus NORMAL Hive Start NORMAL", group = "Robot")
 public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
 
     // declaring the motors as variables?
