@@ -12,9 +12,9 @@ public class Transfer {
     public static double ticksTolerance = 15; //this close to a full turn already counts as on it
     public static double powerRatio = 0.005; //proportional gain, power per tick of error. needs tuning
     public static double endingPower = 0.5; //I just like 0.5
-    private boolean ending = false; //true while the controller is in charge
-    private double targetTicks = 0; //the tick we want to stop on
-    private int formerTicks = 0;
+    public static boolean ending = false; //true while the controller is in charge
+    public static double targetTicks = 0; //the tick we want to stop on
+    public static int formerTicks = 0;
 
     public Transfer(HardwareMap hardwareMap){
         transferMain = hardwareMap.get(DcMotorEx.class, "transfer");

@@ -59,23 +59,29 @@ public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
         waitForStart();
 
         //STUFF TO DO
+        transfer.transferUpdate();
         outtake.setVelocity(1300);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        intake.intakeOn(0.5);
+        intake.intakeOn(1);
         transfer.transferOn(1);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+        transfer.transferOff();
+        transfer.transferUpdate();
+        transfer.stopAtRound();
+        transfer.transferUpdate();
         strafe(1,0.5, 95);
         drive(0.5, -155);
         strafe(1, 0.5, 85);
         drive(0.5, -65);
+        strafe(0, 0.5, 10);
 
     }
 

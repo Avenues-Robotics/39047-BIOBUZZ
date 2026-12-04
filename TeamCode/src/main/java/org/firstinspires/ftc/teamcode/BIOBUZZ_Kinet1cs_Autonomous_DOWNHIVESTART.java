@@ -59,22 +59,28 @@ public class BIOBUZZ_Kinet1cs_Autonomous_DOWNHIVESTART extends LinearOpMode{
         waitForStart();
 
         //STUFF TO DO
+        transfer.transferUpdate();
         outtake.setVelocity(1300);
         try {
             Thread.sleep(15000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        intake.intakeOn(0.5);
+        intake.intakeOn(1);
         transfer.transferOn(1);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+        transfer.transferOff();
+        transfer.transferUpdate();
+        transfer.stopAtRound();
+        transfer.transferUpdate();
         drive(0.5, -10);
         strafe(0,1, 150);
         drive(0.5, -30);
+        strafe(1, 0.5, 10);
 
 
     }
