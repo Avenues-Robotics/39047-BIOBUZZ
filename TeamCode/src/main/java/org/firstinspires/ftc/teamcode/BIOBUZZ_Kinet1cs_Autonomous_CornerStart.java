@@ -59,7 +59,7 @@ public class BIOBUZZ_Kinet1cs_Autonomous_CornerStart extends LinearOpMode{
         waitForStart();
 
         //STUFF TO DO
-        transfer.transferUpdate();
+        outtake.setPIDFCoefficients();
         outtake.setVelocity(1300);
         drive(0.5, -42);
         strafe(0, 0.5, 120);
@@ -68,7 +68,7 @@ public class BIOBUZZ_Kinet1cs_Autonomous_CornerStart extends LinearOpMode{
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        drive(0.8, 65);
+        drive(0.4, 65);
         intake.intakeOn(1);
         transfer.transferOn(1);
         try {
@@ -77,9 +77,6 @@ public class BIOBUZZ_Kinet1cs_Autonomous_CornerStart extends LinearOpMode{
             Thread.currentThread().interrupt();
         }
         transfer.transferOff();
-        transfer.transferUpdate();
-        transfer.stopAtRound();
-        transfer.transferUpdate();
         strafe(1, 0.5, 85);
         drive(0.5, -155);
         strafe(1, 0.5, 50);
