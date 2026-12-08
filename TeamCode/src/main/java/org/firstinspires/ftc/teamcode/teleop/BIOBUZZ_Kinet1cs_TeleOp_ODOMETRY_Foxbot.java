@@ -26,11 +26,16 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.hardware.Drive;
+import org.firstinspires.ftc.teamcode.hardware.Intake;
+import org.firstinspires.ftc.teamcode.hardware.Odometry;
+import org.firstinspires.ftc.teamcode.hardware.Outtake;
+import org.firstinspires.ftc.teamcode.hardware.Transfer;
 import org.firstinspires.ftc.teamcode.logger.java.Configurable;
 import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
 
@@ -52,8 +57,8 @@ import org.firstinspires.ftc.teamcode.logger.java.LoggerTelemetry;
 // we need to configure odom, find hive cords
 
 @Configurable
-@TeleOp(name = "Foxbot Kinet1cs WIP Without Odometry", group = "Robot")
-public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
+@TeleOp(name = "Foxbot Kinet1cs WIP With Odometry", group = "Robot")
+public class BIOBUZZ_Kinet1cs_TeleOp_ODOMETRY_Foxbot extends OpMode {
     // declaration of motors
     private Drive drive;
     private Transfer transfer;
@@ -73,7 +78,7 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
     // VARIABLES
     public static double intakePower = 0.5;
     public static double outtakeVelocity = 1320;
-    public static double transferPower = 1;
+    public static double transferPower = 0.2;
     public static double intakeServosPower = 0.3;
     public static double hiveOgX = 123; //remember that these are AIMING POINTS
     public static double hiveOgY = -127; //og means that the original hive position; aka the og hiveX is
@@ -86,8 +91,6 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
     public double turningTo = 0;
     public static double outtakeVelocityDO = 1300;
     public static double outtakeVelocityCorner = 1320;
-    public boolean lastIntakeOn;
-    public boolean isIntakeOn;
 
     @Override
     public void init() {
@@ -115,31 +118,21 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
             aimedHiveY = hiveInY;
         }
         if (gamepad1.right_bumper) {
-            transfer.transferOn(transferPower);
-        } else{
-            transfer.stopAtRound();
-        }
-        transfer.transferUpdate();
-        if (gamepad1.left_bumper){
-            intake.intakeOn(-1);
+            pointAndShoot();
+            if (Math.abs(Drive.error) < 3){
+                transfer.transferOn(transferPower);
+            }
+        } else if (gamepad1.left_bumper){
+            transfer.transferOff();
         }
 
         //this will trigger the intake. when it runs we want the outtake stopped and when it's not
         //running we want it running.
         if (gamepad1.right_trigger > 0.5) {
-            if (lastIntakeOn){
-                gamepad1.rumble(0.25, 0.25, 1);
-                if (!isIntakeOn){
-                    intake.intakeOn(intakePower);
-                    isIntakeOn = true;
-                } else {
-                    intake.intakeOff();
-                    isIntakeOn = false;
-                }
-                lastIntakeOn = false;
-            }
+            intake.intakeOn(intakePower);
+            gamepad1.rumble(0.25, 0.25, 1);
         } else {
-            lastIntakeOn = true;
+            intake.intakeOff();
         }
         intake.intakeServosOn(intakeServosPower);
         if (Drive.isTurning){
@@ -147,16 +140,6 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
         } else {
             drive.mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
-
-        //NODOMETRY SETUP WITH GP2
-        if (gamepad2.dpad_up){
-            outtakeVelocity = outtakeVelocityCorner;
-        }
-        if (gamepad2.dpad_down){
-            outtakeVelocity = outtakeVelocityDO;
-        }
-        outtake.setVelocity(outtakeVelocity);
-
 
 
         //TELEMETRY
@@ -166,9 +149,6 @@ public class BIOBUZZ_Kinet1cs_TeleOp_NODOMETRY_FoxBot extends OpMode {
         telemetry.addLine("current Y: " + odometry.getY());
         telemetry.addLine("current heading: " + odometry.getHeading());
         telemetry.addGraph("heading:", odometry.getHeading());
-        telemetry.addLine("transfer ticks: " + transfer.getTicks());
-        telemetry.addLine("former transfer ticks: " + transfer.getFormerTicks());
-        telemetry.addLine("transfer ticks error: " + transfer.ticksError());
         telemetry.addGraph("target heading: ", odometry.getHiveBearingDegrees(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
         telemetry.addLine("distance to hive (CM): " + odometry.getHiveDistance(odometry.getX(), odometry.getY(), aimedHiveX, aimedHiveY));
         telemetry.update();

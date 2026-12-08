@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.hardware;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -33,6 +33,9 @@ public class Intake {
     public void intakeServosOn(double intakeServosPower){
         fRIntake.setPower(intakeServosPower);
         fLIntake.setPower(-1 * intakeServosPower);
+    }
+    public void flowerIntake(){
+
     }
 
 }

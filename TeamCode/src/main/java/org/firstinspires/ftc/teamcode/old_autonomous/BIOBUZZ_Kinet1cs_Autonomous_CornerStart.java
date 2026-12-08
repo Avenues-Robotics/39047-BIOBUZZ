@@ -1,14 +1,18 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.old_autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.teamcode.hardware.Intake;
+import org.firstinspires.ftc.teamcode.hardware.Outtake;
+import org.firstinspires.ftc.teamcode.hardware.Transfer;
 import org.firstinspires.ftc.teamcode.logger.java.Configurable;
 
 @Configurable
-@Autonomous(name = "Foxbot Kinet1cs Autonomus NORMAL Hive Start NORMAL", group = "Robot")
-public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
+@Disabled
+@Autonomous(name = "Foxbot Kinet1cs Autonomus Corner Start", group = "Robot")
+public class BIOBUZZ_Kinet1cs_Autonomous_CornerStart extends LinearOpMode{
 
     // declaring the motors as variables?
     DcMotor fL;
@@ -37,7 +41,7 @@ public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
         bL = hardwareMap.get(DcMotor.class, "bL");
         bR = hardwareMap.get(DcMotor.class, "bR");
 
-        // Sets direction for the motors to move. 
+        // Sets direction for the motors to move.
         fL.setDirection(DcMotor.Direction.REVERSE);
         fR.setDirection(DcMotor.Direction.FORWARD);
         bL.setDirection(DcMotor.Direction.FORWARD);
@@ -61,24 +65,26 @@ public class BIOBUZZ_Kinet1cs_Autonomous_HiveStart extends LinearOpMode{
         //STUFF TO DO
         outtake.setPIDFCoefficients();
         outtake.setVelocity(1300);
+        drive(0.5, -42);
+        strafe(0, 0.5, 120);
         try {
-            Thread.sleep(3000);
+            Thread.sleep(5000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+        drive(0.4, 65);
         intake.intakeOn(1);
         transfer.transferOn(1);
         try {
-            Thread.sleep(3000);
+            Thread.sleep(5000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
         transfer.transferOff();
-
-        strafe(1,0.5, 95);
-        drive(0.5, -155);
         strafe(1, 0.5, 85);
-        drive(0.5, -65);
+        drive(0.5, -155);
+        strafe(1, 0.5, 50);
+        drive(0.5, -75);
         strafe(0, 0.5, 10);
 
     }
