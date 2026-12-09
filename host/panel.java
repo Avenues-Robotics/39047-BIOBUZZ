@@ -1,0 +1,29 @@
+//Package----------------------------------------------------------------------------------------------------
+package org.firstinspires.ftc.teamcode.host;
+
+
+//Import----------------------------------------------------------------------------------------------------
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+
+//Panel----------------------------------------------------------------------------------------------------
+public class panel {
+    OpMode op;
+    public panel(OpMode op){
+        this.op = op;
+    }
+
+    //Telemetry--------------------------------------------------
+    public void addLine(String line){
+        op.telemetry.addLine(line);
+    }
+
+    public void addData(String caption, Object data){
+        op.telemetry.addData(caption, data);
+    }
+
+    public void update(){
+        op.telemetry.update();
+    }
+}
