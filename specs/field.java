@@ -8,6 +8,9 @@ package org.firstinspires.ftc.teamcode.specs;
 
 //Field----------------------------------------------------------------------------------------------------
 public class field {
+    //Size--------------------------------------------------
+    public static double field_size = 366; //field width in cm
+
     //Hive--------------------------------------------------
     public static double hive_original_x = 123;
     public static double hive_original_y = -127;

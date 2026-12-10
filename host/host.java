@@ -22,8 +22,7 @@ public class host extends OpMode {
     public void init(){
         robot = new setup(hardwareMap);
         robot.odometry.set_start(field.start_x, field.start_y, field.start_heading);
-        telemetry.addLine("ALL SYSTEMS GO GO GO");
-        telemetry.addLine("Robot: " + robot.bot.name);
+        terminal = new panel(this);
     }
 
     //Loop--------------------------------------------------
@@ -60,15 +59,21 @@ public class host extends OpMode {
             robot.wheels.action(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
 
-        telemetry.addLine("julien and fuyuan write good code :)");
-        telemetry.addData("Robot", robot.bot.name);
-        telemetry.addData("Outtake velocity", robot.shooter.get_velocity());
-        telemetry.addData("X", robot.odometry.x());
-        telemetry.addData("Y", robot.odometry.y());
-        telemetry.addData("Heading", robot.odometry.heading());
-        telemetry.addData("Aim error", robot.aim.error);
-        telemetry.addData("Hive distance (cm)", robot.odometry.distance_to(field.aimed_hive_x, field.aimed_hive_y));
-        telemetry.addData("Balls", robot.balls.balls);
-        telemetry.update();
+        //telemetry lines
+        screen.title(robot.bot.name);
+
+        screen.section("Drive");
+        screen.row("x", robot.odometry.x());
+        screen.row("y", robot.odometry.y());
+        screen.row("heading", robot.odometry.heading());
+
+        screen.section("Shooter");
+        screen.bar("speed", robot.shooter.get_velocity(), robot.bot.eject_far);
+        screen.row("aim error", robot.aim.error);
+
+        screen.section("Map");
+        screen.map(robot.odometry.x(), robot.odometry.y(), robot.odometry.heading(), field.aimed_hive_x, field.aimed_hive_y);
+
+        screen.update();
     }
 }
