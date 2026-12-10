@@ -1,3 +1,7 @@
+//Notes------------------------------------------------------------------------------------------------------
+// the TeleOp: reads the gamepads and runs every part of the robot
+
+
 //Package----------------------------------------------------------------------------------------------------
 package org.firstinspires.ftc.teamcode.host;
 
@@ -5,6 +9,7 @@ package org.firstinspires.ftc.teamcode.host;
 //Import----------------------------------------------------------------------------------------------------
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import org.firstinspires.ftc.teamcode.specs.field;
 
 
 //Host----------------------------------------------------------------------------------------------------
@@ -16,7 +21,7 @@ public class host extends OpMode {
     @Override
     public void init(){
         robot = new setup(hardwareMap);
-        robot.odo.setStart(state.startX, state.startY, state.startHeading);
+        robot.odo.setStart(field.startX, field.startY, field.startHeading);
         telemetry.addLine("ALL SYSTEMS GO GO GO");
         telemetry.addLine("Robot: " + robot.bot.name);
     }
@@ -26,10 +31,10 @@ public class host extends OpMode {
     public void loop(){
         robot.odo.update();
         robot.balls.update();
-        state.pickHive(robot.odo.y());
+        field.pickHive(robot.odo.y());
 
         if (gamepad1.right_bumper){
-            robot.aim.aimBackAt(robot.odo, state.aimedHiveX, state.aimedHiveY);
+            robot.aim.aimBackAt(robot.odo, field.aimedHiveX, field.aimedHiveY);
             robot.shooter.spin(robot.bot.ejectFar);
             if (robot.aim.aimed()){
                 robot.transfer.on();
@@ -62,7 +67,7 @@ public class host extends OpMode {
         telemetry.addData("Y", robot.odo.y());
         telemetry.addData("Heading", robot.odo.heading());
         telemetry.addData("Aim error", robot.aim.error);
-        telemetry.addData("Hive distance (cm)", robot.odo.distanceTo(state.aimedHiveX, state.aimedHiveY));
+        telemetry.addData("Hive distance (cm)", robot.odo.distanceTo(field.aimedHiveX, field.aimedHiveY));
         telemetry.addData("Balls", robot.balls.balls);
         telemetry.update();
     }

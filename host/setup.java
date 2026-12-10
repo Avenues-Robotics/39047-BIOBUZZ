@@ -1,3 +1,7 @@
+//Notes------------------------------------------------------------------------------------------------------
+// finds which robot this is and builds every unit for it
+
+
 //Package----------------------------------------------------------------------------------------------------
 package org.firstinspires.ftc.teamcode.host;
 
@@ -7,6 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.specs.bases;
 import org.firstinspires.ftc.teamcode.specs.probe;
 import org.firstinspires.ftc.teamcode.units.*;
+import org.firstinspires.ftc.teamcode.logic.*;
 
 
 //Setup----------------------------------------------------------------------------------------------------
