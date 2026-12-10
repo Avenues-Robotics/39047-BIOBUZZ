@@ -82,8 +82,6 @@ This bot features active camera detection, field relative drive, pidf transfer, 
   - wheel.java
     - tests each wheel
 
----
-
 ## past code
 
 ### relay
