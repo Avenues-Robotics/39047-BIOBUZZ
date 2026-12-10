@@ -35,7 +35,7 @@ public class bases {
     public DcMotorSimple.Direction relayDir; //relay direction
     public double relayPower;
     public double relayTicks; //ticks in one full turn
-    public double relayPr;
+    public double relayProp, relayInte, relayDeri, relayFeed;
     public double relayEp;
     public double relayTolerance;
 

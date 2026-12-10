@@ -41,7 +41,10 @@ public class models {
         bot.relayDir = DcMotorSimple.Direction.FORWARD;
         bot.relayPower = 0.2;
         bot.relayTicks = 537.7;
-        bot.relayPr = 0.005; //relay power ratio
+        bot.relayProp = 0.005;
+        bot.relayInte = 0;
+        bot.relayDeri = 0;
+        bot.relayFeed = 0;
         bot.relayEp = 0.5; //relay ending power
         bot.relayTolerance = 10;
 

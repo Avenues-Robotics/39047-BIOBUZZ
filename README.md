@@ -52,7 +52,7 @@ This File Structure of K!netics was created to be suitable to many bots. It has 
 
 ## past code
 
-#### relay
+### relay
     DcMotorEx relayMain;
     bases bot;
     private boolean ending = false; //true while the controller is in charge

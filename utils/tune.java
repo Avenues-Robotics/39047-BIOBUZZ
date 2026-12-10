@@ -1,5 +1,5 @@
 //Notes------------------------------------------------------------------------------------------------------
-//PIDF controller
+//pidf controller
 
 
 //Package----------------------------------------------------------------------------------------------------
@@ -28,18 +28,19 @@ public class tune {
 
     //Update--------------------------------------------------
     public double update(double target, double current){
-        //Setup
+        //setup
         double error = target - current;
         double dt = timer.seconds(); //time elapsed
         timer.reset();
 
-        //PIDF
+        //pidf
         errorSum += error * dt;
         double change = dt > 0 ? (error - prevError) / dt : 0;
         prevError = error;
 
+        //get the power and limit it to the max
         double power = feed * target + prop * error + inte * errorSum + deri * change;
-        return Math.max(-max, Math.min(max, power));
+        return Math.max(-max, Math.min(max, power)); //limit the power to the max
     }
 
     //Reset--------------------------------------------------
