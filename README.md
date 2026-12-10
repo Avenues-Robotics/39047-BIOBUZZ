@@ -2,13 +2,13 @@
 
 This File Structure of K!netics was created to be suitable to many bots. It has clear seperation between files, folders.
 
----
+
 
 ## features
 
 This bot features active camera detection, field relative drive, pidf transfer, active telemetry field mapping, multi-bot support, and automations.
 
----
+
 
 ## structure
 
