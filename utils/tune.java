@@ -1,4 +1,4 @@
-//Notes------------------------------------------------------------------------------------------------------
+//Notes----------------------------------------------------------------------------------------------------
 //pidf controller
 
 
@@ -10,12 +10,12 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 
-//Pidf----------------------------------------------------------------------------------------------------
+//Tune----------------------------------------------------------------------------------------------------
 public class tune {
     public double prop, inte, deri, feed;
-    public double max = 1; //max power
-    private double error_sum = 0; //error added up over time (for I)
-    private double previous_error = 0; //error last loop (for D)
+    public double max = 1;
+    private double error_sum = 0; //error over time for I
+    private double previous_error = 0; //last error for D
     private ElapsedTime timer = new ElapsedTime();
 
     //Init--------------------------------------------------
@@ -28,19 +28,17 @@ public class tune {
 
     //Update--------------------------------------------------
     public double update(double target, double current){
-        //setup
         double error = target - current;
-        double dt = timer.seconds(); //time elapsed
+        double dt = timer.seconds(); //time since last loop
         timer.reset();
 
-        //pidf
         error_sum += error * dt;
         double change = dt > 0 ? (error - previous_error) / dt : 0;
         previous_error = error;
 
-        //get the power and limit it to the max
+        //power capped at max
         double power = feed * target + prop * error + inte * error_sum + deri * change;
-        return Math.max(-max, Math.min(max, power)); //limit the power to the max
+        return Math.max(-max, Math.min(max, power));
     }
 
     //Reset--------------------------------------------------

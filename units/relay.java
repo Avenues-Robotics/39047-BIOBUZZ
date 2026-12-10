@@ -1,5 +1,5 @@
-//Notes------------------------------------------------------------------------------------------------------
-//the transfer that carries balls to the flywheel, stops on a full turn
+//Notes----------------------------------------------------------------------------------------------------
+//transfer that stops on a full turn
 
 
 //Package----------------------------------------------------------------------------------------------------
@@ -19,13 +19,13 @@ public class relay {
     DcMotorEx motor;
     bases bot;
     private tune feedback;
-    private boolean ending = false; //true while the controller is in charge
-    private double target_ticks = 0; //the tick to stop on
+    private boolean ending = false; //controller in charge
+    private double target_ticks = 0; //tick to stop on
     private int former_ticks = 0;
 
     //Init--------------------------------------------------
     public relay(HardwareMap map, bases bot){
-        //bot setup
+        //motor setup
         this.bot = bot;
         motor = map.get(DcMotorEx.class, bot.relay_motor);
         motor.setDirection(bot.relay_dir);
@@ -35,10 +35,10 @@ public class relay {
 
         //pidf setup
         feedback = new tune(bot.relay_prop, bot.relay_inte, bot.relay_deri, bot.relay_feed);
-        feedback.max = bot.relay_max_power; //never more than the ending power
+        feedback.max = bot.relay_max_power; //cap at ending power
     }
 
-    //Active--------------------------------------------------
+    //Activate--------------------------------------------------
     public void activate(){
         ending = false;
         motor.setPower(bot.relay_power);
@@ -46,26 +46,23 @@ public class relay {
 
     //StopAtTick--------------------------------------------------
     public void stop_at_tick(){
-        //if its stopped, set the target tick to the nearest full turn
+        //pick the nearest full turn
         if (!ending){
-            //get current position and error setup
             int position = motor.getCurrentPosition();
             former_ticks = position;
             double remainder = position % bot.relay_ticks;
 
-            //find the nearest full turn
-            if (remainder < 0){ //if negative, make it positive
+            if (remainder < 0){ //keep it positive
                 remainder += bot.relay_ticks;
             }
 
             if (remainder <= bot.relay_tolerance){ //already at a full turn
                 target_ticks = position - remainder;
             } else {
-                target_ticks = position - remainder + bot.relay_ticks; //go forward to the next full turn
+                target_ticks = position - remainder + bot.relay_ticks; //go to the next full turn
             }
             
-            //ending setup
-            feedback.reset(); //new start after stop
+            feedback.reset(); //fresh start
             ending = true;
         }
     }
@@ -77,7 +74,7 @@ public class relay {
         }
     }
 
-    //Deactive--------------------------------------------------
+    //Deactivate--------------------------------------------------
     public void deactivate(){
         ending = false;
         if (motor.getPower() != 0){

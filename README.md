@@ -4,47 +4,83 @@ This File Structure of K!netics was created to be suitable to many bots. It has 
 
 ---
 
+## features
+
+This bot features active camera detection, field relative drive, pidf transfer, active telemetry field mapping, multi-bot support, and automations.
+
+---
+
 ## structure
 
- - specs: settings for each robot and the field
-  - bases.java: list of settings every robot fills in
-  - models.java: each robot's real numbers
-  - probe.java: detects which robot is plugged in
-  - field.java: hive spots and start position
- - host: central control
-  - host.java: the TeleOp, runs everything
-  - panel.java: telemetry and graphs
-  - setup.java: builds every part for the robot
- - units: hardware parts
-  - count.java: counts balls inside the robot
-  - drive.java: the four wheels
-  - eject.java: the flywheel shooter
-  - query.java: the intake
-  - relay.java: the transfer to the flywheel
-  - track.java: odometry, robot position
- - utils: shared helpers used by many files
-  - tune.java: PIDF controller
-  - maths.java: shared math
-  - press.java: button presses
- - logic: automatic actions
-  - guide.java: drives to the nearest ball
-  - parks.java: drives to a parking zone
-  - power.java: picks flywheel speed from distance
-  - target.java: turns to an angle or the hive
- - auto: autonomous modes
-  - close.java: starts near the hive
-  - leave.java: backup, just drives off
-  - outer.java: starts far from the hive
- - path: paths for autonomous
- - nets: AI camera
-  - fiduc.java: reads AprilTags
-  - frame.java: opens the camera
-  - infer.java: finds balls in the camera image
- - tasks: test modes
-  - speed.java: tunes the flywheel
-  - turns.java: tests turning
-  - view.java: shows what the camera sees
-  - wheel.java: tests each wheel
+- specs
+  - bases.java
+    - list of settings every robot fills in
+  - models.java
+    - each robot's real numbers
+  - probe.java
+    - detects which robot is plugged in
+  - field.java
+    - hive spots and start position
+- host
+  - host.java
+    - the teleop that runs everything
+  - panel.java
+    - telemetry and graphs
+  - setup.java
+    - builds every part for the robot
+- units
+  - count.java
+    - counts balls inside the robot
+  - drive.java
+    - the four wheels
+  - eject.java
+    - the flywheel shooter
+  - query.java
+    - the intake
+  - relay.java
+    - the transfer to the flywheel
+  - track.java
+    - odometry for robot position
+- utils
+  - tune.java
+    - pidf controller
+  - maths.java
+    - shared math
+  - press.java
+    - button presses
+- logic
+  - guide.java
+    - drives to the nearest ball
+  - parks.java
+    - drives to a parking zone
+  - power.java
+    - picks flywheel speed from distance
+  - target.java
+    - turns to an angle or the hive
+- auto
+  - close.java
+    - starts near the hive
+  - leave.java
+    - backup that just drives off
+  - outer.java
+    - starts far from the hive
+- path
+- nets
+  - fiduc.java
+    - reads apriltags
+  - frame.java
+    - opens the camera
+  - infer.java
+    - finds balls in the camera image
+- tasks
+  - speed.java
+    - tunes the flywheel
+  - turns.java
+    - tests turning
+  - view.java
+    - shows what the camera sees
+  - wheel.java
+    - tests each wheel
 
 ---
 

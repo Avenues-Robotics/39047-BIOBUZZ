@@ -1,5 +1,5 @@
-//Notes------------------------------------------------------------------------------------------------------
-//the list of settings every robot fills in
+//Notes----------------------------------------------------------------------------------------------------
+//settings every robot fills in
 
 
 //Package----------------------------------------------------------------------------------------------------
@@ -32,9 +32,9 @@ public class bases {
 
     //Relay--------------------------------------------------
     public String relay_motor;
-    public DcMotorSimple.Direction relay_dir; //relay direction
+    public DcMotorSimple.Direction relay_dir;
     public double relay_power;
-    public double relay_ticks; //ticks in one full turn
+    public double relay_ticks; //ticks per full turn
     public double relay_prop, relay_inte, relay_deri, relay_feed;
     public double relay_max_power;
     public double relay_tolerance;
@@ -43,13 +43,13 @@ public class bases {
     public String eject_motor;
     public DcMotorSimple.Direction eject_dir;
     public double eject_prop, eject_inte, eject_deri, eject_feed;
-    public double eject_near, eject_far; //speeds for the two shooting spots
+    public double eject_near, eject_far; //near and far shooting speeds
     public double eject_tolerance;
 
     //Track--------------------------------------------------
     public String track_name;
     public GoBildaPinpointDriver.GoBildaOdometryPods pod_type;
-    public double pod_x, pod_y; //offsets of the pods from the robot center cm
+    public double pod_x, pod_y; //pod offsets from center in cm
     public GoBildaPinpointDriver.EncoderDirection pod_x_dir, pod_y_dir;
 
     //Count--------------------------------------------------
@@ -58,7 +58,7 @@ public class bases {
     public int count_start;
 
     //Aim--------------------------------------------------
-    public double aim_max_power; //top speed when auto turning
+    public double aim_max_power; //top turn speed
     public double aim_tolerance;
     public double aim_prop;
 

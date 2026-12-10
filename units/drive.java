@@ -1,5 +1,5 @@
-//Notes------------------------------------------------------------------------------------------------------
-// the four mecanum wheels: normal and field driving
+//Notes----------------------------------------------------------------------------------------------------
+//mecanum wheels for normal and field driving
 
 
 //Package----------------------------------------------------------------------------------------------------
@@ -24,9 +24,9 @@ public class drive {
     DcMotorEx front_left, front_right, back_left, back_right;
     IMU imu;
     bases bot;
-    public double max_speed = 1.0; //lower it for outreach
+    public double max_speed = 1.0; //lower for outreach
     public boolean is_turning = false;
-    public boolean is_active = false; //is the drive unit currently being used
+    public boolean is_active = false; //drive in use
 
     //Init--------------------------------------------------
     public drive(HardwareMap map, bases bot){
@@ -56,14 +56,14 @@ public class drive {
         double back_left_power = forward - right + rotate;
         double back_right_power = forward + right - rotate;
 
-        double max_power = 1.0; //max power limit
+        double max_power = 1.0;
 
-        max_power = Math.max(max_power, Math.abs(front_left_power));// needed to make sure we don't pass > 1.0 to any wheel
+        max_power = Math.max(max_power, Math.abs(front_left_power));
         max_power = Math.max(max_power, Math.abs(front_right_power));
         max_power = Math.max(max_power, Math.abs(back_left_power));
         max_power = Math.max(max_power, Math.abs(back_right_power));
 
-        front_left.setPower(max_speed * (front_left_power / max_power));// multiply by max_speed so that it can be set lower for outreaches
+        front_left.setPower(max_speed * (front_left_power / max_power)); //scaled to max speed
         front_right.setPower(max_speed * (front_right_power / max_power));
         back_left.setPower(max_speed * (back_left_power / max_power));
         back_right.setPower(max_speed * (back_right_power / max_power));
@@ -71,8 +71,8 @@ public class drive {
 
     //FieldDrive--------------------------------------------------
     public void field_relative(double forward, double right, double rotate){
-        double degree = Math.atan2(forward, right);// convert into angle
-        double magnitude = Math.hypot(right, forward); //convert to magnitude
+        double degree = Math.atan2(forward, right); //stick angle
+        double magnitude = Math.hypot(right, forward); //stick length
 
         degree = AngleUnit.normalizeRadians(degree - heading());
         action(magnitude * Math.sin(degree), magnitude * Math.cos(degree), rotate);

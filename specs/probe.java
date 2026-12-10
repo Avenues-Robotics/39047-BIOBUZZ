@@ -1,4 +1,4 @@
-//Notes------------------------------------------------------------------------------------------------------
+//Notes----------------------------------------------------------------------------------------------------
 //detects which robot is plugged in
 
 
@@ -22,13 +22,11 @@ public class probe {
             return models.foxbot();
         };
 
-        //CheckForPinPoint&Outtake--------------------------------------------------
         if (has(map, "pinpoint") && has(map, "outtake")){
             return models.foxbot();
         };
         
-        //FallBackBot--------------------------------------------------
-        return models.foxbot(); //default fall back bot
+        return models.foxbot(); //default bot
     };
 
     //CheckForBot--------------------------------------------------
