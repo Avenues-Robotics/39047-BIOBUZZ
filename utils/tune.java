@@ -14,8 +14,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 public class tune {
     public double prop, inte, deri, feed;
     public double max = 1; //max power
-    private double errorSum = 0; //error added up over time (for I)
-    private double prevError = 0; //error last loop (for D)
+    private double error_sum = 0; //error added up over time (for I)
+    private double previous_error = 0; //error last loop (for D)
     private ElapsedTime timer = new ElapsedTime();
 
     //Init--------------------------------------------------
@@ -34,19 +34,19 @@ public class tune {
         timer.reset();
 
         //pidf
-        errorSum += error * dt;
-        double change = dt > 0 ? (error - prevError) / dt : 0;
-        prevError = error;
+        error_sum += error * dt;
+        double change = dt > 0 ? (error - previous_error) / dt : 0;
+        previous_error = error;
 
         //get the power and limit it to the max
-        double power = feed * target + prop * error + inte * errorSum + deri * change;
+        double power = feed * target + prop * error + inte * error_sum + deri * change;
         return Math.max(-max, Math.min(max, power)); //limit the power to the max
     }
 
     //Reset--------------------------------------------------
     public void reset(){
-        errorSum = 0;
-        prevError = 0;
+        error_sum = 0;
+        previous_error = 0;
         timer.reset();
     }
 }

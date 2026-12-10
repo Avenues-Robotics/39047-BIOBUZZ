@@ -14,11 +14,11 @@ import com.qualcomm.robotcore.hardware.HardwareDevice;
 //Detection----------------------------------------------------------------------------------------------------
 public class probe {
     //ForceBot--------------------------------------------------
-    public static String forceBot = "";
+    public static String force_bot = "";
 
     //DetectBot--------------------------------------------------
     public static bases detect(HardwareMap map){
-        if (forceBot.equals("Foxbot")) {
+        if (force_bot.equals("Foxbot")) {
             return models.foxbot();
         };
 

@@ -21,28 +21,28 @@ import org.firstinspires.ftc.teamcode.specs.bases;
 @Configurable
 public class drive {
     //Setup--------------------------------------------------
-    DcMotorEx fL, fR, bL, bR;
+    DcMotorEx front_left, front_right, back_left, back_right;
     IMU imu;
     bases bot;
-    public double maxSpeed = 1.0; //lower it for outreach
-    public boolean isTurning = false;
-    public boolean isActive = false; //is the drive unit currently being used
+    public double max_speed = 1.0; //lower it for outreach
+    public boolean is_turning = false;
+    public boolean is_active = false; //is the drive unit currently being used
 
     //Init--------------------------------------------------
     public drive(HardwareMap map, bases bot){
         this.bot = bot;
-        fL = motor(map, bot.fL, bot.fLDir);
-        fR = motor(map, bot.fR, bot.fRDir);
-        bL = motor(map, bot.bL, bot.bLDir);
-        bR = motor(map, bot.bR, bot.bRDir);
+        front_left = motor(map, bot.front_left, bot.front_left_dir);
+        front_right = motor(map, bot.front_right, bot.front_right_dir);
+        back_left = motor(map, bot.back_left, bot.back_left_dir);
+        back_right = motor(map, bot.back_right, bot.back_right_dir);
 
         imu = map.get(IMU.class, "imu");
         imu.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(bot.logo, bot.usb)));
     }
 
     //MotorTemplate--------------------------------------------------
-    public DcMotorEx motor(HardwareMap map, String motorName, DcMotor.Direction dir){
-        DcMotorEx motor = map.get(DcMotorEx.class, motorName);
+    public DcMotorEx motor(HardwareMap map, String motor_name, DcMotor.Direction dir){
+        DcMotorEx motor = map.get(DcMotorEx.class, motor_name);
         motor.setDirection(dir);
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -51,26 +51,26 @@ public class drive {
 
     //Action--------------------------------------------------
     public void action(double forward, double right, double rotate){
-        double fLPower = forward + right + rotate;
-        double fRPower = forward - right - rotate;
-        double bLPower = forward - right + rotate;
-        double bRPower = forward + right - rotate;
+        double front_left_power = forward + right + rotate;
+        double front_right_power = forward - right - rotate;
+        double back_left_power = forward - right + rotate;
+        double back_right_power = forward + right - rotate;
 
-        double maxPower = 1.0; //max power limit
+        double max_power = 1.0; //max power limit
 
-        maxPower = Math.max(maxPower, Math.abs(fLPower));// needed to make sure we don't pass > 1.0 to any wheel
-        maxPower = Math.max(maxPower, Math.abs(fRPower));
-        maxPower = Math.max(maxPower, Math.abs(bLPower));
-        maxPower = Math.max(maxPower, Math.abs(bRPower));
+        max_power = Math.max(max_power, Math.abs(front_left_power));// needed to make sure we don't pass > 1.0 to any wheel
+        max_power = Math.max(max_power, Math.abs(front_right_power));
+        max_power = Math.max(max_power, Math.abs(back_left_power));
+        max_power = Math.max(max_power, Math.abs(back_right_power));
 
-        fL.setPower(maxSpeed * (fLPower / maxPower));// multiply by maxSpeed so that it can be set lower for outreaches
-        fR.setPower(maxSpeed * (fRPower / maxPower));
-        bL.setPower(maxSpeed * (bLPower / maxPower));
-        bR.setPower(maxSpeed * (bRPower / maxPower));
+        front_left.setPower(max_speed * (front_left_power / max_power));// multiply by max_speed so that it can be set lower for outreaches
+        front_right.setPower(max_speed * (front_right_power / max_power));
+        back_left.setPower(max_speed * (back_left_power / max_power));
+        back_right.setPower(max_speed * (back_right_power / max_power));
     }
 
     //FieldDrive--------------------------------------------------
-    public void fieldRelative(double forward, double right, double rotate){
+    public void field_relative(double forward, double right, double rotate){
         double degree = Math.atan2(forward, right);// convert into angle
         double magnitude = Math.hypot(right, forward); //convert to magnitude
 
@@ -82,7 +82,7 @@ public class drive {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 
-    public void resetHeading(){
+    public void reset_heading(){
         imu.resetYaw();
     }
 

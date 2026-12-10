@@ -16,52 +16,52 @@ import org.firstinspires.ftc.teamcode.utils.tune;
 
 //Relay----------------------------------------------------------------------------------------------------
 public class relay {
-    DcMotorEx relayMain;
+    DcMotorEx motor;
     bases bot;
     private tune feedback;
     private boolean ending = false; //true while the controller is in charge
-    private double targetTicks = 0; //the tick to stop on
-    private int formerTicks = 0;
+    private double target_ticks = 0; //the tick to stop on
+    private int former_ticks = 0;
 
     //Init--------------------------------------------------
     public relay(HardwareMap map, bases bot){
         //bot setup
         this.bot = bot;
-        relayMain = map.get(DcMotorEx.class, bot.relayMotor);
-        relayMain.setDirection(bot.relayDir);
-        relayMain.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        relayMain.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        relayMain.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor = map.get(DcMotorEx.class, bot.relay_motor);
+        motor.setDirection(bot.relay_dir);
+        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         //pidf setup
-        feedback = new tune(bot.relayProp, bot.relayInte, bot.relayDeri, bot.relayFeed);
-        feedback.max = bot.relayEp; //never more than the ending power
+        feedback = new tune(bot.relay_prop, bot.relay_inte, bot.relay_deri, bot.relay_feed);
+        feedback.max = bot.relay_max_power; //never more than the ending power
     }
 
     //Active--------------------------------------------------
-    public void active(){
+    public void activate(){
         ending = false;
-        relayMain.setPower(bot.relayPower);
+        motor.setPower(bot.relay_power);
     }
 
     //StopAtTick--------------------------------------------------
-    public void stopAtTick(){
+    public void stop_at_tick(){
         //if its stopped, set the target tick to the nearest full turn
         if (!ending){
             //get current position and error setup
-            int position = relayMain.getCurrentPosition();
-            formerTicks = position;
-            double remainder = position % bot.relayTicks;
+            int position = motor.getCurrentPosition();
+            former_ticks = position;
+            double remainder = position % bot.relay_ticks;
 
             //find the nearest full turn
             if (remainder < 0){ //if negative, make it positive
-                remainder += bot.relayTicks;
+                remainder += bot.relay_ticks;
             }
 
-            if (remainder <= bot.relayTolerance){ //already at a full turn
-                targetTicks = position - remainder;
+            if (remainder <= bot.relay_tolerance){ //already at a full turn
+                target_ticks = position - remainder;
             } else {
-                targetTicks = position - remainder + bot.relayTicks; //go forward to the next full turn
+                target_ticks = position - remainder + bot.relay_ticks; //go forward to the next full turn
             }
             
             //ending setup
@@ -73,33 +73,33 @@ public class relay {
     //Update--------------------------------------------------
     public void update(){
         if (ending){
-            relayMain.setPower(feedback.update(targetTicks, relayMain.getCurrentPosition()));
+            motor.setPower(feedback.update(target_ticks, motor.getCurrentPosition()));
         }
     }
 
     //Deactive--------------------------------------------------
-    public void deactive(){
+    public void deactivate(){
         ending = false;
-        if (relayMain.getPower() != 0){
-            formerTicks = relayMain.getCurrentPosition();
+        if (motor.getPower() != 0){
+            former_ticks = motor.getCurrentPosition();
         }
-        relayMain.setPower(0);
+        motor.setPower(0);
     }
 
     //Info--------------------------------------------------
-    public boolean isActive(){
-        return !ending && relayMain.getPower() > 0;
+    public boolean is_active(){
+        return !ending && motor.getPower() > 0;
     }
 
-    public int getTicks(){
-        return relayMain.getCurrentPosition();
+    public int get_ticks(){
+        return motor.getCurrentPosition();
     }
 
-    public double getFormerTicks(){
-        return formerTicks;
+    public double get_former_ticks(){
+        return former_ticks;
     }
 
-    public double getTicksError(){
-        return targetTicks - relayMain.getCurrentPosition();
+    public double get_ticks_error(){
+        return target_ticks - motor.getCurrentPosition();
     }
 }

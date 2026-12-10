@@ -21,7 +21,7 @@ public class host extends OpMode {
     @Override
     public void init(){
         robot = new setup(hardwareMap);
-        robot.odo.setStart(field.startX, field.startY, field.startHeading);
+        robot.odometry.set_start(field.start_x, field.start_y, field.start_heading);
         telemetry.addLine("ALL SYSTEMS GO GO GO");
         telemetry.addLine("Robot: " + robot.bot.name);
     }
@@ -29,18 +29,18 @@ public class host extends OpMode {
     //Loop--------------------------------------------------
     @Override
     public void loop(){
-        robot.odo.update();
+        robot.odometry.update();
         robot.balls.update();
-        field.pickHive(robot.odo.y());
+        field.pick_hive(robot.odometry.y());
 
         if (gamepad1.right_bumper){
-            robot.aim.aimBackAt(robot.odo, field.aimedHiveX, field.aimedHiveY);
-            robot.shooter.spin(robot.bot.ejectFar);
+            robot.aim.aim_back_at(robot.odometry, field.aimed_hive_x, field.aimed_hive_y);
+            robot.shooter.spin(robot.bot.eject_far);
             if (robot.aim.aimed()){
-                robot.transfer.on();
+                robot.transfer.activate();
             }
         } else if (gamepad1.left_bumper){
-            robot.transfer.stopAtRound();
+            robot.transfer.stop_at_tick();
         }
         robot.transfer.update();
 
@@ -50,24 +50,24 @@ public class host extends OpMode {
         } else {
             robot.intake.off();
         }
-        robot.intake.servosOn();
+        robot.intake.servos_on();
 
         if (Math.abs(gamepad1.right_stick_x) > 0.1){
             robot.aim.cancel();
         }
-        robot.aim.update(robot.odo.heading());
-        if (!robot.aim.isTurning){
+        robot.aim.update(robot.odometry.heading());
+        if (!robot.aim.is_turning){
             robot.wheels.action(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
 
         telemetry.addLine("julien and fuyuan write good code :)");
         telemetry.addData("Robot", robot.bot.name);
-        telemetry.addData("Outtake velocity", robot.shooter.getVelocity());
-        telemetry.addData("X", robot.odo.x());
-        telemetry.addData("Y", robot.odo.y());
-        telemetry.addData("Heading", robot.odo.heading());
+        telemetry.addData("Outtake velocity", robot.shooter.get_velocity());
+        telemetry.addData("X", robot.odometry.x());
+        telemetry.addData("Y", robot.odometry.y());
+        telemetry.addData("Heading", robot.odometry.heading());
         telemetry.addData("Aim error", robot.aim.error);
-        telemetry.addData("Hive distance (cm)", robot.odo.distanceTo(field.aimedHiveX, field.aimedHiveY));
+        telemetry.addData("Hive distance (cm)", robot.odometry.distance_to(field.aimed_hive_x, field.aimed_hive_y));
         telemetry.addData("Balls", robot.balls.balls);
         telemetry.update();
     }

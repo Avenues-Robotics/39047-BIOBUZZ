@@ -9,27 +9,27 @@ package org.firstinspires.ftc.teamcode.specs;
 //Field----------------------------------------------------------------------------------------------------
 public class field {
     //Hive--------------------------------------------------
-    public static double hiveOrgX = 123;
-    public static double hiveOrgY = -127;
-    public static double hiveMirX = 123;
-    public static double hiveMirY = -127; //remember to configure🚨🚨🚨
+    public static double hive_original_x = 123;
+    public static double hive_original_y = -127;
+    public static double hive_mirror_x = 123;
+    public static double hive_mirror_y = -127; //remember to configure🚨🚨🚨
 
     //Start--------------------------------------------------
-    public static double startX = 0;
-    public static double startY = 0.01;
-    public static double startHeading = 90;
+    public static double start_x = 0;
+    public static double start_y = 0.01;
+    public static double start_heading = 90;
 
     //Live--------------------------------------------------
-    public static double aimedHiveX = hiveOrgX;
-    public static double aimedHiveY = hiveOrgY;
+    public static double aimed_hive_x = hive_original_x;
+    public static double aimed_hive_y = hive_original_y;
 
-    public static void pickHive(double robotY){
-        if (robotY > 0){
-            aimedHiveX = hiveOrgX;
-            aimedHiveY = hiveOrgY;
+    public static void pick_hive(double robot_y){
+        if (robot_y > 0){
+            aimed_hive_x = hive_original_x;
+            aimed_hive_y = hive_original_y;
         } else {
-            aimedHiveX = hiveMirX;
-            aimedHiveY = hiveMirY;
+            aimed_hive_x = hive_mirror_x;
+            aimed_hive_y = hive_mirror_y;
         }
     }
 }

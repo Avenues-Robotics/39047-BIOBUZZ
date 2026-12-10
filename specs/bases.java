@@ -17,51 +17,51 @@ public class bases {
     public String name;
 
     //Drive--------------------------------------------------
-    public String fL, fR, bL, bR;
-    public DcMotorSimple.Direction fLDir, fRDir, bLDir, bRDir;
+    public String front_left, front_right, back_left, back_right;
+    public DcMotorSimple.Direction front_left_dir, front_right_dir, back_left_dir, back_right_dir;
 
     //Controller--------------------------------------------------
     public RevHubOrientationOnRobot.LogoFacingDirection logo;
     public RevHubOrientationOnRobot.UsbFacingDirection usb;
 
     //Query--------------------------------------------------
-    public String[] queryMotors = {};
-    public String[] queryServos = {};
-    public DcMotorSimple.Direction[] queryServoDirs = {};
-    public double queryPower, queryServoPower;
+    public String[] query_motors = {};
+    public String[] query_servos = {};
+    public DcMotorSimple.Direction[] query_servo_dirs = {};
+    public double query_power, query_servo_power;
 
     //Relay--------------------------------------------------
-    public String relayMotor;
-    public DcMotorSimple.Direction relayDir; //relay direction
-    public double relayPower;
-    public double relayTicks; //ticks in one full turn
-    public double relayProp, relayInte, relayDeri, relayFeed;
-    public double relayEp;
-    public double relayTolerance;
+    public String relay_motor;
+    public DcMotorSimple.Direction relay_dir; //relay direction
+    public double relay_power;
+    public double relay_ticks; //ticks in one full turn
+    public double relay_prop, relay_inte, relay_deri, relay_feed;
+    public double relay_max_power;
+    public double relay_tolerance;
 
     //Eject--------------------------------------------------
-    public String ejectMotor;
-    public DcMotorSimple.Direction ejectDir;
-    public double ejectP, ejectI, ejectD, ejectF;
-    public double ejectNear, ejectFar; //speeds for the two shooting spots
-    public double ejectTolerance;
+    public String eject_motor;
+    public DcMotorSimple.Direction eject_dir;
+    public double eject_prop, eject_inte, eject_deri, eject_feed;
+    public double eject_near, eject_far; //speeds for the two shooting spots
+    public double eject_tolerance;
 
     //Track--------------------------------------------------
-    public String trackName;
-    public GoBildaPinpointDriver.GoBildaOdometryPods podType;
-    public double podX, podY; //offsets of the pods from the robot center cm
-    public GoBildaPinpointDriver.EncoderDirection podXDir, podYDir;
+    public String track_name;
+    public GoBildaPinpointDriver.GoBildaOdometryPods pod_type;
+    public double pod_x, pod_y; //offsets of the pods from the robot center cm
+    public GoBildaPinpointDriver.EncoderDirection pod_x_dir, pod_y_dir;
 
     //Count--------------------------------------------------
-    public String[] countIn = {};
-    public String[] countOut = {};
-    public int countStart;
+    public String[] count_in = {};
+    public String[] count_out = {};
+    public int count_start;
 
     //Aim--------------------------------------------------
-    public double aimSpeed; //top speed when auto turning
-    public double aimTolerance;
-    public double aimPr;
+    public double aim_max_power; //top speed when auto turning
+    public double aim_tolerance;
+    public double aim_prop;
 
     //Telemetry--------------------------------------------------
-    public int maxDots;
+    public int max_dots;
 }

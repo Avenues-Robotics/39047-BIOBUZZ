@@ -21,7 +21,7 @@ public class setup {
     public query intake;
     public relay transfer;
     public eject shooter;
-    public track odo;
+    public track odometry;
     public count balls;
     public target aim;
 
@@ -32,7 +32,7 @@ public class setup {
         intake = new query(map, bot);
         transfer = new relay(map, bot);
         shooter = new eject(map, bot);
-        odo = new track(map, bot);
+        odometry = new track(map, bot);
         balls = new count(map, bot);
         aim = new target(wheels, bot);
     }

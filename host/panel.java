@@ -22,11 +22,11 @@ public class panel {
     }
 
     //Telemetry--------------------------------------------------
-    public void addLine(String line){
+    public void add_line(String line){
         op.telemetry.addLine(line);
     }
 
-    public void addData(String caption, Object data){
+    public void add_data(String caption, Object data){
         op.telemetry.addData(caption, data);
     }
 

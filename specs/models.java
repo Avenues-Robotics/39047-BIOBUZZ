@@ -20,60 +20,60 @@ public class models {
         bot.name = "Foxbot";
 
         //Drive--------------------------------------------------
-        bot.fL = "fL";  bot.fLDir  = DcMotorSimple.Direction.REVERSE;
-        bot.fR = "fR";  bot.fRDir = DcMotorSimple.Direction.FORWARD;
-        bot.bL = "bL";  bot.bLDir   = DcMotorSimple.Direction.FORWARD;
-        bot.bR = "bR";  bot.bRDir  = DcMotorSimple.Direction.REVERSE;
+        bot.front_left = "fL";  bot.front_left_dir  = DcMotorSimple.Direction.REVERSE;
+        bot.front_right = "fR";  bot.front_right_dir = DcMotorSimple.Direction.FORWARD;
+        bot.back_left = "bL";  bot.back_left_dir   = DcMotorSimple.Direction.FORWARD;
+        bot.back_right = "bR";  bot.back_right_dir  = DcMotorSimple.Direction.REVERSE;
 
         //Controller--------------------------------------------------
         bot.logo = RevHubOrientationOnRobot.LogoFacingDirection.RIGHT;
         bot.usb  = RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD;
 
         //Query--------------------------------------------------
-        bot.queryMotors = new String[]{"intake"};
-        bot.queryServos = new String[]{"fLIntake", "fRIntake"};
-        bot.queryServoDirs = new DcMotorSimple.Direction[]{DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD};
-        bot.queryPower = 0.5;
-        bot.queryServoPower = 0.3;
+        bot.query_motors = new String[]{"intake"};
+        bot.query_servos = new String[]{"fLIntake", "fRIntake"};
+        bot.query_servo_dirs = new DcMotorSimple.Direction[]{DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD};
+        bot.query_power = 0.5;
+        bot.query_servo_power = 0.3;
 
         //Relay--------------------------------------------------
-        bot.relayMotor = "transfer";
-        bot.relayDir = DcMotorSimple.Direction.FORWARD;
-        bot.relayPower = 0.2;
-        bot.relayTicks = 537.7;
-        bot.relayProp = 0.005;
-        bot.relayInte = 0;
-        bot.relayDeri = 0;
-        bot.relayFeed = 0;
-        bot.relayEp = 0.5; //relay ending power
-        bot.relayTolerance = 10;
+        bot.relay_motor = "transfer";
+        bot.relay_dir = DcMotorSimple.Direction.FORWARD;
+        bot.relay_power = 0.2;
+        bot.relay_ticks = 537.7;
+        bot.relay_prop = 0.005;
+        bot.relay_inte = 0;
+        bot.relay_deri = 0;
+        bot.relay_feed = 0;
+        bot.relay_max_power = 0.5; //relay ending power
+        bot.relay_tolerance = 10;
 
         //Eject--------------------------------------------------
-        bot.ejectMotor = "outtake";
-        bot.ejectDir = DcMotorSimple.Direction.FORWARD;
-        bot.ejectP = 270;  bot.ejectI = 0.1;  bot.ejectD = 0;  bot.ejectF = 13.2;
-        bot.ejectNear = 1300;
-        bot.ejectFar  = 1320;
-        bot.ejectTolerance = 30;
+        bot.eject_motor = "outtake";
+        bot.eject_dir = DcMotorSimple.Direction.FORWARD;
+        bot.eject_prop = 270;  bot.eject_inte = 0.1;  bot.eject_deri = 0;  bot.eject_feed = 13.2;
+        bot.eject_near = 1300;
+        bot.eject_far  = 1320;
+        bot.eject_tolerance = 30;
 
         //Count--------------------------------------------------
-        bot.countStart = 3;
+        bot.count_start = 3;
 
         //Track--------------------------------------------------
-        bot.trackName = "pinpoint";
-        bot.podType = GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD;
-        bot.podX = -10.6;
-        bot.podY = -4.75;
-        bot.podXDir = GoBildaPinpointDriver.EncoderDirection.FORWARD;
-        bot.podYDir = GoBildaPinpointDriver.EncoderDirection.FORWARD;
+        bot.track_name = "pinpoint";
+        bot.pod_type = GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD;
+        bot.pod_x = -10.6;
+        bot.pod_y = -4.75;
+        bot.pod_x_dir = GoBildaPinpointDriver.EncoderDirection.FORWARD;
+        bot.pod_y_dir = GoBildaPinpointDriver.EncoderDirection.FORWARD;
 
         //Aim--------------------------------------------------
-        bot.aimSpeed = 0.5;
-        bot.aimTolerance = 3;
-        bot.aimPr = 0.02;
+        bot.aim_max_power = 0.5;
+        bot.aim_tolerance = 3;
+        bot.aim_prop = 0.02;
 
         //Telemetry--------------------------------------------------
-        bot.maxDots = 150;
+        bot.max_dots = 150;
 
         return bot;
     }
