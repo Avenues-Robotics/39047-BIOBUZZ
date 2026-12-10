@@ -1,10 +1,10 @@
-#overview
+# overview
 
 This File Structure of K!netics was created to be suitable to many bots. It has clear seperation between files, folders.
 
 ---
 
-#structure
+# structure
 
  - specs
   - bases.java
@@ -50,9 +50,9 @@ This File Structure of K!netics was created to be suitable to many bots. It has 
 
 ---
 
-#past code
+# past code
 
-##relay
+## relay
     DcMotorEx relayMain;
     bases bot;
     private boolean ending = false; //true while the controller is in charge
